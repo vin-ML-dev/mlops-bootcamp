@@ -31,7 +31,12 @@ model = AutoModelForCausalLM.from_pretrained(model_name)
 #Stores the loaded model in the variable model.
 #This model will generate answers to our questions.
 #----------------
+#after loading a model to put the model into evaluation mode (inference mode).
+#It is not compulsory in every situation, but it is highly recommended 
+#when we are using a trained model for predictions or inference.
+model.eval()
 
+#=======================
 # Get the exact version ID of the model, so we know which version we used
 revision = model_info(model_name).sha
 #Gets information about the selected model from Hugging Face.
