@@ -185,7 +185,7 @@ The model does not write a paragraph in one go. It makes one prediction, hundred
 
 
 
-<img src="images/10_flowchart.png" alt="How generation works" width="800">
+<img src="images/10_flowchart.png" alt="How generation works" width="500">
 
 *Generation is a loop: predict, pick, append, and check whether to stop.*
 
@@ -251,7 +251,7 @@ For example, one sentence may come to 9 tokens on our model and 12 on another. N
 
 
 
-<img src="images/14_flowchart.png" alt="What a tokenizer is" width="800">
+<img src="images/14_flowchart.png" alt="What a tokenizer is" width="600">
 
 *The tokenizer translates between readable text and IDs. This split and these IDs are made up.*
 
@@ -463,7 +463,7 @@ The marker is a token with an ID. It is not a full stop and not a newline.
 
 
 
-<img src="images/25_flowchart.png" alt="What a document-ending token is" width="800">
+<img src="images/25_flowchart.png" alt="What a document-ending token is" width="500">
 
 *An ending token marks a boundary between documents. It is distinct from ordinary punctuation; it does not itself block attention across documents.*
 
@@ -539,7 +539,7 @@ For example, ask "The capital of France is" ten times and you get "Paris" ten ti
 
 
 
-<img src="images/29_flowchart.png" alt="What greedy decoding is" width="800">
+<img src="images/29_flowchart.png" alt="What greedy decoding is" width="600">
 
 *Greedy decoding always chooses a highest-probability candidate at each step. The most likely token is not necessarily factually correct.*
 
