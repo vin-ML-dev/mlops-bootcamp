@@ -24,7 +24,7 @@ It generates text by predicting the next **token** (a word or part of a word), o
 
 
 
-<img src="images/00_transformer_architecture.png" alt="What a transformer is" width="400">
+<img src="images/00_transformer_architecture.png" alt="What a transformer is" width="800">
 
 *Text becomes token IDs and embeddings. Transformer layers use causal attention, position information and token-wise processing to predict the next token.*
 
@@ -40,7 +40,7 @@ Ours has 1.7 billion parameters. All of the model's ability lives in those numbe
 
 
 
-<img src="images/02_neural_network.png" alt="What a neural network is" width="400">
+<img src="images/02_neural_network.png" alt="What a neural network is" width="800">
 
 *This tiny calculation illustrates parameters. Real neural networks combine many calculations and nonlinear operations.*
 
@@ -56,7 +56,7 @@ Ours has 1.7 billion parameters. All of the model's ability lives in those numbe
 
 
 
-<img src="images/03_flowchart.png" alt="How text flows through it" width="400">
+<img src="images/03_flowchart.png" alt="How text flows through it" width="600">
 
 *The tokenizer prepares the text. The model uses the resulting numbers to predict what comes next.*
 
@@ -74,7 +74,7 @@ An imaginary embedding might look like `[0.2, -0.5, 0.8]`. Real ones hold hundre
 
 
 
-<img src="images/04_embedding_lookup.png" alt="What an embedding is" width="400">
+<img src="images/04_embedding_lookup.png" alt="What an embedding is" width="800">
 
 *An ID identifies a token; an embedding is the list of numbers stored for it. The vector shown is made up.*
 
@@ -94,7 +94,7 @@ It is arithmetic, not understanding.
 
 
 
-<img src="images/05_attention_links.png" alt="What attention is" width="400">
+<img src="images/05_attention_links.png" alt="What attention is" width="800">
 
 *Attention gives different amounts of weight to available tokens. These connections illustrate the idea, not measured attention weights.*
 
@@ -108,7 +108,7 @@ For example, to predict the blank in "The cat was tired, so it ___", the model m
 
 
 
-<img src="images/06_causal_attention_grid.png" alt="What causal attention is" width="400">
+<img src="images/06_causal_attention_grid.png" alt="What causal attention is" width="800">
 
 *At a position, causal attention can use that position and earlier ones. Later positions are hidden.*
 
@@ -120,7 +120,7 @@ So each token also carries **position information**, telling the model where it 
 
 
 
-<img src="images/07_word_order.png" alt="Why word order matters" width="400">
+<img src="images/07_word_order.png" alt="Why word order matters" width="800">
 
 *Position information helps the model distinguish different meanings made from the same words.*
 
@@ -139,7 +139,7 @@ Our model stacks about 28 layers. Your script prints the exact number.
 > **Remember:** Embeddings turn tokens into numbers. Attention lets each position use the information around it.
 
 
-<img src="images/08_transformer_layer.png" alt="What a layer is" width="400">
+<img src="images/08_transformer_layer.png" alt="What a layer is" width="800">
 
 *A simplified layer contains attention and token-wise processing. Many layers build on one another; they do not have fixed grammar or meaning roles.*
 
@@ -166,7 +166,7 @@ The model never *knows* the answer. It produces a ranked list of guesses.
 
 
 
-<img src="images/09_next_token_probabilities.png" alt="What next-token prediction is" width="400">
+<img src="images/09_next_token_probabilities.png" alt="What next-token prediction is" width="800">
 
 *The model assigns probabilities to possible next tokens. These percentages are illustrative guesses, not facts about this model.*
 
@@ -185,7 +185,7 @@ The model does not write a paragraph in one go. It makes one prediction, hundred
 
 
 
-<img src="images/10_flowchart.png" alt="How generation works" width="400">
+<img src="images/10_flowchart.png" alt="How generation works" width="800">
 
 *Generation is a loop: predict, pick, append, and check whether to stop.*
 
@@ -201,7 +201,7 @@ Ask one to "Explain gravity" and it may explain it, or repeat your words back, o
 
 
 
-<img src="images/11_flowchart.png" alt="What a base model is" width="400">
+<img src="images/11_flowchart.png" alt="What a base model is" width="800">
 
 *A base model predicts a continuation. It has not necessarily been trained to follow your request as an assistant.*
 
@@ -216,7 +216,7 @@ For example, tell the model your name in one request and it has no idea who you 
 > **Remember:** A base model predicts continuations. It does not automatically behave like a chat assistant.
 
 
-<img src="images/12_flowchart.png" alt="Generating is not training" width="400">
+<img src="images/12_flowchart.png" alt="Generating is not training" width="800">
 
 *In this notebook, generating text does not update model weights. A prompt can affect the current output without becoming training.*
 
@@ -237,7 +237,7 @@ For example, you would expect "the" and "hospital" to be one token each, while "
 
 
 
-<img src="images/13_token_pieces.png" alt="What a token is" width="400">
+<img src="images/13_token_pieces.png" alt="What a token is" width="800">
 
 *Tokens are not the same as words. The actual split depends on the tokenizer.*
 
@@ -251,7 +251,7 @@ For example, one sentence may come to 9 tokens on our model and 12 on another. N
 
 
 
-<img src="images/14_flowchart.png" alt="What a tokenizer is" width="400">
+<img src="images/14_flowchart.png" alt="What a tokenizer is" width="800">
 
 *The tokenizer translates between readable text and IDs. This split and these IDs are made up.*
 
@@ -265,7 +265,7 @@ For example, if the token `" fun"` sits at position 309 in that list, then 309 i
 
 
 
-<img src="images/15_vocabulary_table.png" alt="What a vocabulary is" width="400">
+<img src="images/15_vocabulary_table.png" alt="What a vocabulary is" width="800">
 
 *A vocabulary lists the known tokens and their IDs. These example entries are imaginary.*
 
@@ -288,7 +288,7 @@ That gives `[101, 205, 309, 12]` — a token count of 4.
 
 
 
-<img src="images/16_encoding.png" alt="Encoding" width="400">
+<img src="images/16_encoding.png" alt="Encoding" width="800">
 
 *Encoding produces token IDs. Count the IDs to get the token count; the example split is illustrative.*
 
@@ -304,7 +304,7 @@ Decoding settings can hide special tokens or change spacing, so check those sett
 
 
 
-<img src="images/17_flowchart.png" alt="Decoding" width="400">
+<img src="images/17_flowchart.png" alt="Decoding" width="800">
 
 *Decode the full sequence to recover readable text. Individual pieces can look strange on their own.*
 
@@ -320,7 +320,7 @@ Always use the tokenizer that belongs to your exact model, and record its **revi
 
 
 
-<img src="images/18_flowchart.png" alt="Why the matching tokenizer matters" width="400">
+<img src="images/18_flowchart.png" alt="Why the matching tokenizer matters" width="800">
 
 *Use the tokenizer saved with the model. This imaginary ID collision shows why matching matters.*
 
@@ -335,7 +335,7 @@ Compare a plain sentence against text with punctuation, numbers, or unusual word
 > **Remember:** Encoding turns text into IDs. Decoding turns IDs back into text. Token counts depend on the tokenizer.
 
 
-<img src="images/19_flowchart.png" alt="What to look at" width="400">
+<img src="images/19_flowchart.png" alt="What to look at" width="800">
 
 *Check both directions: what IDs went in, and what readable text came back.*
 
@@ -363,7 +363,7 @@ Your input count must include any special tokens that get added. Use the limit f
 
 
 
-<img src="images/20_flowchart.png" alt="The rule to plan with" width="400">
+<img src="images/20_flowchart.png" alt="The rule to plan with" width="800">
 
 *Input and generated output share one context window. Reserve room for the answer before generating.*
 
@@ -383,7 +383,7 @@ As generation runs, the new tokens join the sequence. **A longer input leaves le
 
 
 
-<img src="images/21_budget_window.png" alt="Worked example" width="400">
+<img src="images/21_budget_window.png" alt="Worked example" width="800">
 
 *2,048 − 1,800 = 248. Asking for 400 new tokens exceeds the available room.*
 
@@ -397,7 +397,7 @@ One is what you actually have. The other is the maximum allowed.
 
 
 
-<img src="images/22_sequence_capacity.png" alt="Sequence length is not context length" width="400">
+<img src="images/22_sequence_capacity.png" alt="Sequence length is not context length" width="800">
 
 *Sequence length is current usage; context length is capacity. These example counts are illustrative.*
 
@@ -414,7 +414,7 @@ Check what survived. Do not assume all your text was processed.
 > **Remember:** Budget the input and the answer together, including special tokens.
 
 
-<img src="images/23_truncation.png" alt="What truncation is" width="400">
+<img src="images/23_truncation.png" alt="What truncation is" width="800">
 
 *When truncation is enabled, some tokens are removed. Which end is cut depends on the settings; inspect the remaining text.*
 
@@ -440,7 +440,7 @@ Check your own tokenizer for the real strings and IDs. Do not assume every model
 
 
 
-<img src="images/24_flowchart.png" alt="What special tokens are" width="400">
+<img src="images/24_flowchart.png" alt="What special tokens are" width="800">
 
 *Special tokens have IDs too. The actual markers and automatic insertion rules depend on the tokenizer.*
 
@@ -463,7 +463,7 @@ The marker is a token with an ID. It is not a full stop and not a newline.
 
 
 
-<img src="images/25_flowchart.png" alt="What a document-ending token is" width="400">
+<img src="images/25_flowchart.png" alt="What a document-ending token is" width="800">
 
 *An ending token marks a boundary between documents. It is distinct from ordinary punctuation; it does not itself block attention across documents.*
 
@@ -479,7 +479,7 @@ Padding is filler. It is not content.
 
 
 
-<img src="images/26_padding.png" alt="What padding is" width="400">
+<img src="images/26_padding.png" alt="What padding is" width="800">
 
 *Padding fills unused positions so these two sequences can be processed in a rectangular batch.*
 
@@ -501,7 +501,7 @@ EOS and PAD do different jobs, even when a setup reuses the same ID for both.
 
 
 
-<img src="images/27_attention_mask.png" alt="What an attention mask is" width="400">
+<img src="images/27_attention_mask.png" alt="What an attention mask is" width="800">
 
 *The padding mask identifies filler positions. Causal attention adds a separate rule that hides future positions.*
 
@@ -516,7 +516,7 @@ EOS and PAD do different jobs, even when a setup reuses the same ID for both.
 > **Remember:** End markers mark boundaries. Padding fills space. The mask tells them apart.
 
 
-<img src="images/28_flowchart.png" alt="What to inspect" width="400">
+<img src="images/28_flowchart.png" alt="What to inspect" width="800">
 
 *Read the actual settings instead of assuming that every tokenizer handles special tokens the same way.*
 
@@ -539,7 +539,7 @@ For example, ask "The capital of France is" ten times and you get "Paris" ten ti
 
 
 
-<img src="images/29_flowchart.png" alt="What greedy decoding is" width="400">
+<img src="images/29_flowchart.png" alt="What greedy decoding is" width="800">
 
 *Greedy decoding always chooses a highest-probability candidate at each step. The most likely token is not necessarily factually correct.*
 
@@ -555,7 +555,7 @@ A **seed** is the starting number for that randomness. Fix the seed at 42 and th
 
 
 
-<img src="images/30_flowchart.png" alt="What sampling is" width="400">
+<img src="images/30_flowchart.png" alt="What sampling is" width="800">
 
 *Sampling gives more likely tokens more chances, but does not always choose them. A fixed seed helps repeat a run in the same environment.*
 
@@ -577,7 +577,7 @@ Temperature and top-p are **sampling** controls. With sampling switched off they
 
 
 
-<img src="images/31_temperature.png" alt="What temperature is" width="400">
+<img src="images/31_temperature.png" alt="What temperature is" width="800">
 
 *Temperature reshapes probabilities before sampling. It does not train the model or guarantee correctness.*
 
@@ -601,7 +601,7 @@ Top-p is a probability threshold, not a fixed count. The number of candidates ch
 
 
 
-<img src="images/32_top_p.png" alt="What top-p is" width="400">
+<img src="images/32_top_p.png" alt="What top-p is" width="800">
 
 *Keep the smallest leading set that reaches the threshold. Top-p controls probability mass, not a fixed number of tokens.*
 
@@ -617,7 +617,7 @@ Check *which* limit you are setting. A **new-token limit** counts only generated
 
 
 
-<img src="images/33_flowchart.png" alt="What an output-length limit is" width="400">
+<img src="images/33_flowchart.png" alt="What an output-length limit is" width="800">
 
 *The maximum new-token limit counts only the continuation. It is a ceiling: EOS can stop generation sooner.*
 
@@ -639,7 +639,7 @@ Sampling gives different results each run. One pair of outputs does not prove a 
 > **Remember:** Temperature reshapes the probabilities. Top-p restricts the candidates. The output limit caps the length.
 
 
-<img src="images/34_flowchart.png" alt="Comparing two settings" width="400">
+<img src="images/34_flowchart.png" alt="Comparing two settings" width="800">
 
 *Change only temperature. One comparison shows what happened in those runs; it does not prove that one setting is always better.*
 
@@ -662,7 +662,7 @@ It does **not** teach it how to answer you.
 
 
 
-<img src="images/35_flowchart.png" alt="What CPT is" width="400">
+<img src="images/35_flowchart.png" alt="What CPT is" width="800">
 
 *CPT trains on ordinary subject text. It targets continuation of that text, not specifically question-answer behaviour.*
 
@@ -679,7 +679,7 @@ The model is still predicting tokens. But now the examples push it toward answer
 
 
 
-<img src="images/36_flowchart.png" alt="What SFT is" width="400">
+<img src="images/36_flowchart.png" alt="What SFT is" width="800">
 
 *SFT uses examples of the response you want for an instruction. Good behaviour still needs evaluation.*
 
@@ -696,7 +696,7 @@ The model is still predicting tokens. But now the examples push it toward answer
 
 
 
-<img src="images/37_cpt_vs_sft.png" alt="Side by side" width="400">
+<img src="images/37_cpt_vs_sft.png" alt="Side by side" width="800">
 
 *Both use token prediction, but their training examples and intended outcomes differ.*
 
@@ -709,28 +709,9 @@ Predicting subject text better and following instructions better are two differe
 > **Remember:** CPT uses subject text. SFT uses instructions with the responses we want.
 
 
-<img src="images/38_flowchart.png" alt="Why in that order" width="400">
+<img src="images/38_flowchart.png" alt="Why in that order" width="800">
 
 *CPT is evaluated before choosing the SFT starting point. Better subject prediction does not automatically mean better instruction following.*
-
-
----
-
-## Hands-on
-
-**Syllabus task:** Tokenize sample text, inspect token counts and special tokens, and compare model outputs under two generation settings. Check how input length and output limits affect the available context.
-
-1. **Encode** sample text with the course tokenizer. Record the text, token pieces, IDs and count. Then decode the IDs and check what you get back.
-2. **Inspect the special tokens** — document endings, the token that stops generation, and padding.
-3. **Generate twice** from the same prompt under two recorded settings. Save both outputs and their token counts.
-4. **Compare a short and a long input.** For each, work out how much output room is left within the context limit, and whether your requested output budget fits.
-
-Record what you actually observe.
-
-
-<img src="images/39_flowchart.png" alt="Hands-on" width="400">
-
-*The diagrams explain the ideas. Use the notebook to measure what the actual tokenizer and model do.*
 
 
 ---
