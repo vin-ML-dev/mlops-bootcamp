@@ -22,6 +22,12 @@ It generates text by predicting the next **token** (a word or part of a word), o
 
 > The rest of today expands each part of that definition.
 
+
+
+![What a transformer is](images/00_transformer_architecture.png)
+
+*Text becomes token IDs and embeddings. Transformer layers use causal attention, position information and token-wise processing to predict the next token.*
+
 ### What a neural network is
 
 A neural network is a long chain of multiplications and additions, applied to numbers.
@@ -32,17 +38,27 @@ For example, if a parameter is 3 and the number arriving is 2, the network passe
 
 Ours has 1.7 billion parameters. All of the model's ability lives in those numbers.
 
+
+
+![What a neural network is](images/02_neural_network.png)
+
+*This tiny calculation illustrates parameters. Real neural networks combine many calculations and nonlinear operations.*
+
 ### How text flows through it
 
-```
-text  →  tokens  →  token IDs  →  embeddings  →  layers  →  scores for the next token
-```
+
 
 1. The tokenizer cuts the text into tokens.
 2. Each token is looked up as a number, its token ID.
 3. Each ID becomes an embedding.
 4. The embeddings pass through a stack of layers, which use attention and position information.
 5. The last layer produces a score for every token in the vocabulary. Those become probabilities.
+
+
+
+![How text flows through it](images/03_flowchart.png)
+
+*The tokenizer prepares the text. The model uses the resulting numbers to predict what comes next.*
 
 ### What an embedding is
 
@@ -55,6 +71,12 @@ Picture a table: the ID is the row number, and the embedding is the row of numbe
 Tokens used in similar ways end up with similar embeddings. That is how the model has any sense that "doctor" and "nurse" are related, while "doctor" and "bicycle" are not. Nobody programmed that in — it came from reading text.
 
 An imaginary embedding might look like `[0.2, -0.5, 0.8]`. Real ones hold hundreds of numbers.
+
+
+
+![What an embedding is](images/04_embedding_lookup.png)
+
+*An ID identifies a token; an embedding is the list of numbers stored for it. The vector shown is made up.*
 
 ### What attention is
 
@@ -70,6 +92,12 @@ To handle **"it"**, the model looks back and finds **"cat"**. That connection is
 
 It is arithmetic, not understanding.
 
+
+
+![What attention is](images/05_attention_links.png)
+
+*Attention gives different amounts of weight to available tokens. These connections illustrate the idea, not measured attention weights.*
+
 ### What causal attention is
 
 Our base model uses **causal attention**. A position may use itself and earlier positions, never later ones.
@@ -78,11 +106,23 @@ That matches the job: you cannot use the future to predict the future.
 
 For example, to predict the blank in "The cat was tired, so it ___", the model may use every word before the blank, and nothing after it.
 
+
+
+![What causal attention is](images/06_causal_attention_grid.png)
+
+*At a position, causal attention can use that position and earlier ones. Later positions are hidden.*
+
 ### Why word order matters
 
 "The dog chased the cat" and "The cat chased the dog" use the same words and mean opposite things.
 
 So each token also carries **position information**, telling the model where it sits in the sequence.
+
+
+
+![Why word order matters](images/07_word_order.png)
+
+*Position information helps the model distinguish different meanings made from the same words.*
 
 ### What a layer is
 
@@ -97,6 +137,12 @@ Early layers pick up grammar and which words go together. Later ones build meani
 Our model stacks about 28 layers. Your script prints the exact number.
 
 > **Remember:** Embeddings turn tokens into numbers. Attention lets each position use the information around it.
+
+
+![What a layer is](images/08_transformer_layer.png)
+
+*A simplified layer contains attention and token-wise processing. Many layers build on one another; they do not have fixed grammar or meaning roles.*
+
 
 ---
 
@@ -118,6 +164,12 @@ For the input "The sky is", it might produce:
 
 The model never *knows* the answer. It produces a ranked list of guesses.
 
+
+
+![What next-token prediction is](images/09_next_token_probabilities.png)
+
+*The model assigns probabilities to possible next tokens. These percentages are illustrative guesses, not facts about this model.*
+
 ### How generation works
 
 1. The model receives your input tokens, called the **prompt**.
@@ -131,6 +183,12 @@ So "The sky is" becomes "The sky is blue", then "The sky is blue.", and onwards.
 
 The model does not write a paragraph in one go. It makes one prediction, hundreds of times.
 
+
+
+![How generation works](images/10_flowchart.png)
+
+*Generation is a loop: predict, pick, append, and check whether to stop.*
+
 ### What a base model is
 
 A **base model** has been trained to predict text, and nothing else.
@@ -141,6 +199,12 @@ Ask one to "Explain gravity" and it may explain it, or repeat your words back, o
 
 > That is what you saw on Day 1. The model was not broken.
 
+
+
+![What a base model is](images/11_flowchart.png)
+
+*A base model predicts a continuation. It has not necessarily been trained to follow your request as an assistant.*
+
 ### Generating is not training
 
 Generating text uses the parameters the model already has. It does not change them.
@@ -150,6 +214,12 @@ Nothing you type is learned.
 For example, tell the model your name in one request and it has no idea who you are in the next one.
 
 > **Remember:** A base model predicts continuations. It does not automatically behave like a chat assistant.
+
+
+![Generating is not training](images/12_flowchart.png)
+
+*In this notebook, generating text does not update model weights. A prompt can affect the current output without becoming training.*
+
 
 ---
 
@@ -165,6 +235,12 @@ Common words are usually one token. Rare and technical words get split into seve
 
 For example, you would expect "the" and "hospital" to be one token each, while "pneumonoultramicroscopic" becomes several pieces. Your script prints the real counts.
 
+
+
+![What a token is](images/13_token_pieces.png)
+
+*Tokens are not the same as words. The actual split depends on the tokenizer.*
+
 ### What a tokenizer is
 
 A **tokenizer** is the tool that cuts text into tokens and converts them to IDs, and back again.
@@ -173,6 +249,12 @@ Every model has its own. The same sentence gives different tokens on different m
 
 For example, one sentence may come to 9 tokens on our model and 12 on another. Neither is wrong; they use different vocabularies.
 
+
+
+![What a tokenizer is](images/14_flowchart.png)
+
+*The tokenizer translates between readable text and IDs. This split and these IDs are made up.*
+
 ### What a vocabulary is
 
 A **vocabulary** is the full list of tokens a tokenizer knows, each with its ID.
@@ -180,6 +262,12 @@ A **vocabulary** is the full list of tokens a tokenizer knows, each with its ID.
 Ours holds roughly 150,000 entries.
 
 For example, if the token `" fun"` sits at position 309 in that list, then 309 is its ID.
+
+
+
+![What a vocabulary is](images/15_vocabulary_table.png)
+
+*A vocabulary lists the known tokens and their IDs. These example entries are imaginary.*
 
 ### Encoding
 
@@ -198,6 +286,12 @@ That gives `[101, 205, 309, 12]` — a token count of 4.
 
 **Look at the spaces.** They are deliberate. A space usually belongs to the token after it, so `fun` and `" fun"` are two different tokens.
 
+
+
+![Encoding](images/16_encoding.png)
+
+*Encoding produces token IDs. Count the IDs to get the token count; the example split is illustrative.*
+
 ### Decoding
 
 **Decoding** turns token IDs back into readable text. It is how generated tokens become an answer a person can read.
@@ -207,6 +301,12 @@ Decode the **whole** sequence, not single pieces. Some pieces only make sense jo
 For example, a long word may arrive as `"Learn"` and `"ing"`. Each piece on its own looks odd. Joined, you get "Learning".
 
 Decoding settings can hide special tokens or change spacing, so check those settings when something looks wrong.
+
+
+
+![Decoding](images/17_flowchart.png)
+
+*Decode the full sequence to recover readable text. Individual pieces can look strange on their own.*
 
 ### Why the matching tokenizer matters
 
@@ -218,6 +318,12 @@ For example, ID 309 might mean `" fun"` in one tokenizer and `" hospital"` in an
 
 Always use the tokenizer that belongs to your exact model, and record its **revision** — the identifier of the saved version you used.
 
+
+
+![Why the matching tokenizer matters](images/18_flowchart.png)
+
+*Use the tokenizer saved with the model. This imaginary ID collision shows why matching matters.*
+
 ### What to look at
 
 For each piece of text, inspect the original text, the token pieces, the IDs, the token count, and the decoded result.
@@ -227,6 +333,12 @@ Compare a plain sentence against text with punctuation, numbers, or unusual word
 **Count the real IDs. Do not estimate from the number of words.**
 
 > **Remember:** Encoding turns text into IDs. Decoding turns IDs back into text. Token counts depend on the tokenizer.
+
+
+![What to look at](images/19_flowchart.png)
+
+*Check both directions: what IDs went in, and what readable text came back.*
+
 
 ---
 
@@ -249,6 +361,12 @@ Ours is about 32,000 tokens — very roughly 24,000 English words, or around 50 
 
 Your input count must include any special tokens that get added. Use the limit from your own model's configuration, not a number you remember from a different model.
 
+
+
+![The rule to plan with](images/20_flowchart.png)
+
+*Input and generated output share one context window. Reserve room for the answer before generating.*
+
 ### Worked example
 
 Say the limit is **2,048 tokens**:
@@ -263,6 +381,12 @@ With 1,800 tokens of input, only 248 remain. To get a longer answer, shorten the
 
 As generation runs, the new tokens join the sequence. **A longer input leaves less room for the answer.**
 
+
+
+![Worked example](images/21_budget_window.png)
+
+*2,048 − 1,800 = 248. Asking for 400 new tokens exceeds the available room.*
+
 ### Sequence length is not context length
 
 If your input is 120 tokens, its sequence length is 120 — even if the model could handle 32,000.
@@ -270,6 +394,12 @@ If your input is 120 tokens, its sequence length is 120 — even if the model co
 One is what you actually have. The other is the maximum allowed.
 
 > On **Day 3** we cut text into fixed-length sequences, and on **Day 4** the sequence length is a setting we choose. We pick a small one, because longer sequences cost far more memory to train on.
+
+
+
+![Sequence length is not context length](images/22_sequence_capacity.png)
+
+*Sequence length is current usage; context length is capacity. These example counts are illustrative.*
 
 ### What truncation is
 
@@ -282,6 +412,12 @@ For example, paste a long document and put your question at the very end. The en
 Check what survived. Do not assume all your text was processed.
 
 > **Remember:** Budget the input and the answer together, including special tokens.
+
+
+![What truncation is](images/23_truncation.png)
+
+*When truncation is enabled, some tokens are removed. Which end is cut depends on the settings; inspect the remaining text.*
+
 
 ---
 
@@ -302,6 +438,12 @@ For example, the end-of-sequence token often looks like `<|endoftext|>` when wri
 
 Check your own tokenizer for the real strings and IDs. Do not assume every model uses the same markers, or adds them automatically.
 
+
+
+![What special tokens are](images/24_flowchart.png)
+
+*Special tokens have IDs too. The actual markers and automatic insertion rules depend on the tokenizer.*
+
 ### What a document-ending token is
 
 It marks where one document stops and the next begins.
@@ -319,6 +461,12 @@ The marker is a token with an ID. It is not a full stop and not a newline.
 
 > **Day 3** adds one at the end of every document before packing.
 
+
+
+![What a document-ending token is](images/25_flowchart.png)
+
+*An ending token marks a boundary between documents. It is distinct from ordinary punctuation; it does not itself block attention across documents.*
+
 ### What padding is
 
 A **batch** is a group of sequences processed together. They must all be the same length to go in together.
@@ -329,6 +477,12 @@ So if one sequence has 5 tokens and another has 3, the shorter one gets 2 **padd
 
 Padding is filler. It is not content.
 
+
+
+![What padding is](images/26_padding.png)
+
+*Padding fills unused positions so these two sequences can be processed in a rectangular batch.*
+
 ### What an attention mask is
 
 An **attention mask** tells the model which positions are real tokens and which are padding.
@@ -337,16 +491,19 @@ An **attention mask** tells the model which positions are real tokens and which 
 
 A 3-token sequence padded to 5 positions, with padding on the right:
 
-```
-tokens :  real  real  real  pad  pad
-mask   :   1     1     1     0    0
-```
+
 
 Without the mask, the model would try to learn from filler.
 
 Padding can go on either side. Follow the settings you are given.
 
 EOS and PAD do different jobs, even when a setup reuses the same ID for both.
+
+
+
+![What an attention mask is](images/27_attention_mask.png)
+
+*The padding mask identifies filler positions. Causal attention adds a separate rule that hides future positions.*
 
 ### What to inspect
 
@@ -357,6 +514,12 @@ EOS and PAD do different jobs, even when a setup reuses the same ID for both.
 - Whether decoding shows or hides them.
 
 > **Remember:** End markers mark boundaries. Padding fills space. The mask tells them apart.
+
+
+![What to inspect](images/28_flowchart.png)
+
+*Read the actual settings instead of assuming that every tokenizer handles special tokens the same way.*
+
 
 ---
 
@@ -374,6 +537,12 @@ Same prompt, same answer, every time.
 
 For example, ask "The capital of France is" ten times and you get "Paris" ten times.
 
+
+
+![What greedy decoding is](images/29_flowchart.png)
+
+*Greedy decoding always chooses a highest-probability candidate at each step. The most likely token is not necessarily factually correct.*
+
 ### What sampling is
 
 **Sampling** means picking a token at random, according to the probabilities.
@@ -383,6 +552,12 @@ More varied. Not repeatable, unless you fix the random **seed**.
 For example, ask the same question three times and you may get three different wordings of the same answer.
 
 A **seed** is the starting number for that randomness. Fix the seed at 42 and the same run gives the same answer again, which is what makes a sampled result reproducible.
+
+
+
+![What sampling is](images/30_flowchart.png)
+
+*Sampling gives more likely tokens more chances, but does not always choose them. A fixed seed helps repeat a run in the same environment.*
 
 ### What temperature is
 
@@ -399,6 +574,12 @@ For example, with "The sky is" at temperature 0.3 you will almost always get "bl
 Two warnings. A low temperature does **not** guarantee correct facts. A high temperature does **not** guarantee creativity.
 
 Temperature and top-p are **sampling** controls. With sampling switched off they do nothing useful, so use the greedy setting you are given rather than setting temperature to zero.
+
+
+
+![What temperature is](images/31_temperature.png)
+
+*Temperature reshapes probabilities before sampling. It does not train the model or guarantee correctness.*
 
 ### What top-p is
 
@@ -418,6 +599,12 @@ With `top_p = 0.95`, it may pick **A, B or C**.
 
 Top-p is a probability threshold, not a fixed count. The number of candidates changes at every step.
 
+
+
+![What top-p is](images/32_top_p.png)
+
+*Keep the smallest leading set that reaches the threshold. Top-p controls probability mass, not a fixed number of tokens.*
+
 ### What an output-length limit is
 
 A **maximum new tokens** limit caps how much the model may generate after your input.
@@ -427,6 +614,12 @@ It is a ceiling, not a target. The model may stop earlier by producing an end to
 For example, ask for an explanation with a limit of 20 tokens and you get something like "Photosynthesis is the process by which plants convert light energy into chemical" — cut off, with no full stop.
 
 Check *which* limit you are setting. A **new-token limit** counts only generated tokens. A **total-length limit** counts input and output together.
+
+
+
+![What an output-length limit is](images/33_flowchart.png)
+
+*The maximum new-token limit counts only the continuation. It is a ceiling: EOS can stop generation sooner.*
 
 ### Comparing two settings
 
@@ -445,6 +638,12 @@ Sampling gives different results each run. One pair of outputs does not prove a 
 
 > **Remember:** Temperature reshapes the probabilities. Top-p restricts the candidates. The output limit caps the length.
 
+
+![Comparing two settings](images/34_flowchart.png)
+
+*Change only temperature. One comparison shows what happened in those runs; it does not prove that one setting is always better.*
+
+
 ---
 
 ## 7. CPT on raw text versus SFT on instruction-response examples
@@ -461,6 +660,12 @@ The model learns to predict the next token in text like this. That teaches it th
 
 It does **not** teach it how to answer you.
 
+
+
+![What CPT is](images/35_flowchart.png)
+
+*CPT trains on ordinary subject text. It targets continuation of that text, not specifically question-answer behaviour.*
+
 ### What SFT is
 
 **Supervised fine-tuning** trains on **pairs**: an instruction, and the response we want.
@@ -471,6 +676,12 @@ It does **not** teach it how to answer you.
 The instruction sets the situation. The response shows the behaviour we want.
 
 The model is still predicting tokens. But now the examples push it toward answering properly.
+
+
+
+![What SFT is](images/36_flowchart.png)
+
+*SFT uses examples of the response you want for an instruction. Good behaviour still needs evaluation.*
 
 ### Side by side
 
@@ -483,6 +694,12 @@ The model is still predicting tokens. But now the examples push it toward answer
 | Guaranteed to help? | **No** | **No** |
 | Our days | **3 and 4** | **6 and 7** |
 
+
+
+![Side by side](images/37_cpt_vs_sft.png)
+
+*Both use token prediction, but their training examples and intended outcomes differ.*
+
 ### Why in that order
 
 We do CPT first, evaluate it, then choose what to start SFT from.
@@ -490,6 +707,12 @@ We do CPT first, evaluate it, then choose what to start SFT from.
 Predicting subject text better and following instructions better are two different outcomes. Neither one causes the other.
 
 > **Remember:** CPT uses subject text. SFT uses instructions with the responses we want.
+
+
+![Why in that order](images/38_flowchart.png)
+
+*CPT is evaluated before choosing the SFT starting point. Better subject prediction does not automatically mean better instruction following.*
+
 
 ---
 
@@ -503,6 +726,12 @@ Predicting subject text better and following instructions better are two differe
 4. **Compare a short and a long input.** For each, work out how much output room is left within the context limit, and whether your requested output budget fits.
 
 Record what you actually observe.
+
+
+![Hands-on](images/39_flowchart.png)
+
+*The diagrams explain the ideas. Use the notebook to measure what the actual tokenizer and model do.*
+
 
 ---
 
