@@ -16,15 +16,62 @@ A **transformer** is the type of neural network that powers most large language 
 
 It uses **attention** to work out which words in a text are most relevant to one another.
 
-This helps it interpret words in context — for example, whether "bank" means a financial institution or the side of a river.
+A **Transformer** is a type of AI architecture that helps LLMs understand and generate language. **Attention** is a key mechanism inside it that helps LLMs connect related words.
+
+Let’s build the idea step by step.
+
+**1. Why do words need context?**
+
+Look at these two sentences:
+
+- “I deposited money in the **bank**.”
+- “I sat beside the river **bank**.”
+
+The word “bank” is the same, but its meaning changes. To interpret it, we need the surrounding words: **money** or **river**.
+
+An LLM needs a way to make those connections too.
+
+**2. Attention helps make those connections**
+
+Attention lets an LLM give **more weight to relevant words** when processing a particular word.
+
+When processing “bank” in the first sentence, it can give more weight to “money.” In the second sentence, it can give more weight to “river.”
+
+Think of attention as a **highlighter that changes depending on which word you are trying to understand**.
+
+Under the hood, the model:
+
+1. Compares a word with the available words.
+2. Calculates scores for how relevant they are.
+3. Uses those scores to mix information from the words.
+
+These connections are learned during training. Nobody manually tells the model, “Always connect bank with money.”
+
+**3. So what does a Transformer do?**
+
+A Transformer uses attention repeatedly to build a richer representation of the text.
+
+A simplified journey looks like this:
+
+1. **Break text into tokens:** small pieces, often words or parts of words.
+2. **Turn tokens into numbers:** an LLM processes numerical representations of tokens.
+3. **Include position information:** word order matters.
+4. **Apply attention and other processing layers:** build connections and transform the information.
+5. **Produce an output:** for example, predict the next token in a response.
+
+When tokens attend to other tokens in the same text, this is called **self-attention**.
+
+With **multiple attention heads**, the model can learn several kinds of connections at once. For example, one head might connect a describing word with the thing it describes, while another might connect a pronoun with the person it refers to. These roles are learned, not assigned in advance.
+
+**The key distinction:** attention is a mechanism for combining relevant information. A Transformer is the whole model architecture that uses that mechanism.
+
+Many LLMs use Transformers to generate text one token at a time.
+
 
 It generates text by predicting the next **token** (a word or part of a word), one at a time.
 
-> The rest of today expands each part of that definition.
 
-
-
-<img src="images/00_transformer_architecture.png" alt="What a transformer is" width="800">
+<img src="images/transformer_attention_simple.png" alt="What a transformer is" width="800">
 
 *Text becomes token IDs and embeddings. Transformer layers use causal attention, position information and token-wise processing to predict the next token.*
 
@@ -106,9 +153,88 @@ That matches the job: you cannot use the future to predict the future.
 
 For example, to predict the blank in "The cat was tired, so it ___", the model may use every word before the blank, and nothing after it.
 
+**Attention, Self-Attention, and Causal Attention**
 
+These mechanisms help LLMs use context when processing text.
 
-<img src="images/06_causal_attention_grid.png" alt="What causal attention is" width="800">
+The correct spelling is **causal attention**, not “casual attention.”
+
+**1. What is attention?**
+
+Attention helps a model give **more weight to relevant information** when processing a token.
+
+A **token** is a small piece of text, often a word or part of a word.
+
+For example:
+
+> “I deposited money in the bank.”
+
+When processing “bank,” attention can give more weight to “money.” This helps the model interpret what “bank” means in this sentence.
+
+Think of attention as a **highlighter for useful clues**.
+
+**2. What is self-attention?**
+
+Self-attention means that tokens get information from tokens in the **same text**.
+
+For example:
+
+> “The cat sat on the mat.”
+
+When processing “sat,” the model can use other tokens in that sentence to build its representation.
+
+It is called **self-attention** because the text provides its own context.
+
+There are two common forms:
+
+- **Full, or bidirectional, self-attention:** each token can attend to all tokens in the input, including earlier and later ones.
+- **Causal self-attention:** each token can attend only to itself and earlier tokens.
+
+**3. What is causal attention?**
+
+Causal attention blocks access to **future tokens**.
+
+Using the same sentence:
+
+> “The cat sat on the mat.”
+
+When processing “sat”:
+
+- **Allowed:** “The,” “cat,” and “sat.”
+- **Blocked:** “on,” “the,” and “mat.”
+
+Think of reading a sentence with a sheet of paper covering everything after the current word.
+
+A **causal mask** applies this restriction inside the model.
+
+**4. Why do text-generating LLMs use causal self-attention?**
+
+Most text-generating LLMs predict text **one token at a time**.
+
+For example:
+
+> Available text: “The cat sat on the”  
+> Possible next token: “mat”
+
+The model uses the available text to predict the next token. It then includes that token when predicting the following one.
+
+During training, the full sentence may already be available. The causal mask prevents each position from seeing future tokens—including the answer it is learning to predict.
+
+**5. How are these terms related?**
+
+| Term | Main idea | Simple question |
+|---|---|---|
+| Attention | Weigh relevant information | “Which clues are useful?” |
+| Self-attention | Use information from the same text | “Where do the clues come from?” |
+| Causal attention | Allow only current and earlier tokens | “Which clues are allowed?” |
+
+**Self-attention and causal attention can work together.**
+
+Self-attention describes **where the information comes from**. Causal attention describes **which positions are allowed**.
+
+Combining them gives **causal self-attention**, used by many text-generating LLMs.
+
+<img src="images/attention_self_attention_causal.png" alt="What causal attention is" width="800">
 
 *At a position, causal attention can use that position and earlier ones. Later positions are hidden.*
 
@@ -124,22 +250,143 @@ So each token also carries **position information**, telling the model where it 
 
 *Position information helps the model distinguish different meanings made from the same words.*
 
-### What a layer is
 
-A **layer** is one round of attention, followed by processing each token's numbers on their own.
+# Transformer Layers, Skip Connections, and Normalization
 
-Layers are stacked, each working on the output of the one before it.
+## 1. What is a layer?
 
-For example, an early layer may notice that "New" and "York" belong together. A later layer can then treat "New York" as a place.
+A **Transformer layer is one processing stage inside the model**.
 
-Early layers pick up grammar and which words go together. Later ones build meaning on top.
+It receives information, performs calculations, and passes updated information to the next layer.
 
-Our model stacks about 28 layers. Your script prints the exact number.
+The information is stored as **lists of numbers representing tokens**. A token is a small piece of text, often a word or part of a word.
 
-> **Remember:** Embeddings turn tokens into numbers. Attention lets each position use the information around it.
+For example:
 
+> “I deposited money in the bank.”
 
-<img src="images/08_transformer_layer.png" alt="What a layer is" width="800">
+A layer can update the numbers representing “bank” using information from “money.”
+
+The word itself does not change. Its **numerical representation** changes to include context.
+
+Think of a layer as **one round of updating notes**.
+
+A Transformer contains several layers stacked together. Each layer builds on the previous layer’s work.
+
+## 2. What does each layer do?
+
+A typical Transformer layer contains two main processing parts, supported by skip connections and normalization.
+
+### A. Self-attention: gather useful context
+
+Self-attention combines information from allowed tokens.
+
+In our example, “bank” can receive information from “money.”
+
+In a causal LLM, each token can use only itself and earlier tokens.
+
+**Simple idea:** gather useful clues from the text.
+
+### B. Feed-forward network: process the information
+
+The feed-forward network applies learned calculations to each token’s representation separately.
+
+It works with the contextual information that attention has already gathered.
+
+**Simple idea:** process the clues to produce an updated representation.
+
+### C. Skip connections: add updates to the existing information
+
+Skip connections add the input of a processing part back to its output.
+
+We will explain this below.
+
+### D. Normalization: adjust numerical scales
+
+Normalization helps keep the numerical representations on manageable scales.
+
+We will explain this below too.
+
+### Do different layers have fixed jobs?
+
+Usually, the layers share the same basic design but have **different learned weights**.
+
+They are not manually assigned jobs such as:
+
+- Layer 1: learn words.
+- Layer 2: learn grammar.
+- Layer 3: learn meaning.
+
+Their roles develop during training and can overlap.
+
+**One layer does not generate one word.** The stack of layers processes information before the model predicts the next token.
+
+## 3. What is a skip connection?
+
+A **skip connection**, also called a **residual connection**, provides a direct path around a processing part.
+
+The model adds the original input to the result of that processing part:
+
+**Result = input + calculated update**
+
+For example, imagine these simplified numbers:
+
+- Input: `[2, 4]`
+- Calculated update: `[1, -1]`
+- Result after addition: `[3, 3]`
+
+The numbers are added position by position.
+
+### What does it do?
+
+- Gives existing information a direct path through the network.
+- Lets a processing part learn an update to its input.
+- Helps training signals, called **gradients**, travel through many layers.
+
+This makes deep models easier to train.
+
+**Analogy:** start with your existing notes and add revisions, instead of rewriting everything from scratch.
+
+The model literally adds numbers; it does not keep a separate, untouched copy of the notes in the result.
+
+## 4. What is normalization?
+
+**Normalization adjusts the scale of the numbers representing a token.**
+
+As information passes through many layers, numerical scales can vary. Normalization makes those scales more controlled.
+
+Common methods include:
+
+- **LayerNorm:** adjusts the numbers using their mean and variation.
+- **RMSNorm:** adjusts their overall magnitude without subtracting their mean.
+
+These methods also use learned scaling parameters.
+
+You do not need the formulas to understand their purpose.
+
+### What does it do?
+
+- Helps control the scale of numerical representations.
+- Makes calculations during training more stable.
+- Helps many layers work together effectively.
+
+Normalization does **not** make every number equal or necessarily put every number between 0 and 1.
+
+**Analogy:** adjust the overall volume of a recording while keeping the differences between its sounds.
+
+## 5. Quick comparison
+
+| Component | Main job | Simple analogy |
+|---|---|---|
+| Transformer layer | Perform one stage of processing | One round of revising notes |
+| Self-attention | Combine information from allowed tokens | Gather useful clues |
+| Feed-forward network | Transform each token’s information | Work with the clues |
+| Skip connection | Add the input back to the calculated update | Keep the starting notes and add revisions |
+| Normalization | Control numerical scales | Adjust the volume |
+
+The exact order of these operations varies between Transformer designs.
+
+<img src="images/transformer_layers_simple.png" alt="What a layer is" width="800">
 
 *A simplified layer contains attention and token-wise processing. Many layers build on one another; they do not have fixed grammar or meaning roles.*
 
@@ -421,51 +668,96 @@ Check what survived. Do not assume all your text was processed.
 
 ---
 
-## 5. Special tokens, document-ending tokens, and padding
+## 5. Special Tokens: EOS and PAD
 
-### What special tokens are
+**Special tokens are markers with specific jobs.** They help the system organize and process text.
 
-**Special tokens** are tokens with a structural job. They have IDs like any other token, but they mark boundaries or help with processing instead of representing ordinary text.
+Two common examples are **EOS** and **PAD**.
 
-| Token | What it is for |
-|---|---|
-| Beginning-of-sequence, if used | Marks where a sequence starts |
-| **End-of-sequence (EOS)** | Marks an ending, and usually stops generation |
-| **Document-ending token** | Marks where one document ends in a stream of text. Often the EOS token |
-| **Padding (PAD)** | Fills unused positions so sequences can share one length |
+## 1. What is EOS?
 
-For example, the end-of-sequence token often looks like `<|endoftext|>` when written out. It is one token with one ID, not twelve characters of text.
+**EOS** stands for **End of Sequence**.
 
-Check your own tokenizer for the real strings and IDs. Do not assume every model uses the same markers, or adds them automatically.
+It marks the end of a sequence of tokens, such as a completed response.
+
+Example:
+
+> Hello there <EOS>
+
+Think of EOS as a sign saying:
+
+> “This sequence is finished.”
+
+### What does EOS do?
+
+- During training, it can teach the model where a sequence should end.
+- During generation, producing an EOS token can tell the system to stop generating.
+
+**EOS is not the same as a full stop.** A response can contain many sentences and full stops before it ends.
+
+## 2. What is PAD?
+
+**PAD** stands for **Padding**.
+
+It fills extra positions so sequences of different lengths can be processed together in a rectangular batch.
+
+A **batch** is a group of examples processed together.
+
+Imagine these two sequences:
+
+- “Hi”
+- “I like to read books”
+
+The first is shorter. Padding can make both occupy the same number of slots.
+
+For this simplified example, treat each word as one token:
+
+| Sequence | Slot 1 | Slot 2 | Slot 3 | Slot 4 | Slot 5 | Slot 6 |
+|---|---|---|---|---|---|---|
+| Short | Hi | <EOS> | <PAD> | <PAD> | <PAD> | <PAD> |
+| Longer | I | like | to | read | books | <EOS> |
+
+Both rows now have **six slots**.
+
+### What does PAD do?
+
+- Makes sequence lengths match when batching requires it.
+- Allows efficient processing of multiple examples together.
+- Fills unused space without adding meaningful text.
+
+Think of PAD as **empty seats added to complete a row**.
+
+Padding positions are normally excluded using an **attention mask**, so real tokens do not use them as context. Padding targets are also normally excluded from the training loss—the score used to measure prediction errors.
+
+PAD is not an ordinary space character.
+
+## 3. How are EOS and PAD different?
+
+| Feature | EOS | PAD |
+|---|---|---|
+| Full name | End of Sequence | Padding |
+| Main purpose | Mark the end of a sequence | Fill unused positions |
+| Simple meaning | “Finished.” | “Extra slot.” |
+| Normally learned as a prediction target? | Yes, where an ending is expected | No; padding targets are normally ignored |
+| Signals generation to stop? | Yes, when configured as a stopping token | Not because of its padding role |
+
+**EOS marks an ending. PAD fills unused space.**
+
+## 4. Do all models use these exact markers?
+
+No. `<EOS>` and `<PAD>` are readable labels used here for explanation.
+
+Actual spellings and token IDs vary. Some systems reuse the EOS token ID for padding, but the two roles remain different; masks identify which positions are padding.
+
+Padding can appear on the left or right, depending on the system. The diagram shows right padding.
 
 
 
-<img src="images/24_flowchart.png" alt="What special tokens are" width="800">
+<img src="images/eos_pad_simple.png" alt="What special tokens are" width="800">
 
 *Special tokens have IDs too. The actual markers and automatic insertion rules depend on the tokenizer.*
 
-### What a document-ending token is
 
-It marks where one document stops and the next begins.
-
-Here is why it is needed. Imagine two documents:
-
-> **Document 1:** Plants need sunlight.
-> **Document 2:** Rivers carry water.
-
-Join them with no marker and the model sees one continuous text. It would learn that "Plants need sunlight." predicts "Rivers carry water." — a pattern that does not exist.
-
-A document-ending token between them says: *this one stopped here.*
-
-The marker is a token with an ID. It is not a full stop and not a newline.
-
-> **Day 3** adds one at the end of every document before packing.
-
-
-
-<img src="images/25_flowchart.png" alt="What a document-ending token is" width="500">
-
-*An ending token marks a boundary between documents. It is distinct from ordinary punctuation; it does not itself block attention across documents.*
 
 ### What padding is
 
