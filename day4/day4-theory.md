@@ -8,14 +8,7 @@ Today, we let the model practise on the **training blocks**. We check how it per
 
 > **Class plan:** A full pass over the data takes longer than class. We will start a run and examine a supplied completed checkpoint later. Numbers below are examples; record the numbers from your own run.
 
-```mermaid
-flowchart TD
-    A["Day 3: prepared blocks"] --> B["Check a batch"]
-    B --> C["Measure base model on validation text"]
-    C --> D["Train on training text"]
-    D --> E["Save checkpoint and results"]
-    E --> F["Day 5: compare models"]
-```
+![Day 4 sequence from prepared blocks through evaluation](day4-diagrams/01-day4-overview.png)
 
 ## 1. What is continued pre-training?
 
@@ -55,11 +48,7 @@ If we trained **all** 1.7 billion weights, the GPU would also need room for info
 
 **LoRA** lets us train a much smaller set of added numbers called **adapters**. We keep the original model weights **frozen**, which means they do not change.
 
-```mermaid
-flowchart LR
-    A["Base model weights: frozen"] --> C["Model predictions"]
-    B["LoRA adapters: trained"] --> C
-```
+![Frozen base model and trainable LoRA adapter combine to produce predictions](day4-diagrams/02-lora.png)
 
 Think of the base model as a printed textbook and the adapter as a set of notes added to it. We can change the notes while keeping the printed pages.
 
@@ -77,14 +66,7 @@ LoRA settings include the **rank** (roughly, how much capacity the adapter has) 
 
 Training repeats a small cycle:
 
-```mermaid
-flowchart TD
-    A["Take training blocks"] --> B["Predict the next tokens"]
-    B --> C["Measure loss"]
-    C --> D["Calculate gradients"]
-    D --> E["Update adapter weights"]
-    E --> A
-```
+![The repeated cycle of next token training](day4-diagrams/03-training-loop.png)
 
 **Loss** is a score for how far the predictions were from the actual next tokens. When the model gives the correct token a higher chance, the loss is lower. We average the score across many token positions. Compare losses only when the data and calculation method are the same.
 
@@ -98,12 +80,7 @@ A **block** is one 1,024-token training example from Day 3. A **batch** is a gro
 
 A bigger batch may need too much GPU memory. **Gradient accumulation** lets the program process several small batches and combine their gradients before making **one** optimizer update.
 
-```mermaid
-flowchart TD
-    A["Small batch 1: calculate gradients"] --> C["Accumulate gradients"]
-    B["Small batch 2: calculate gradients"] --> C
-    C --> D["One optimizer update"]
-```
+![Two small batches contribute gradients to one update](day4-diagrams/04-gradient-accumulation.png)
 
 With one GPU, the usual calculation is:
 
@@ -156,13 +133,7 @@ With the usual shift inside one 1,024-token block, there are **1,023 scored next
 
 Next, calculate the **base model's validation loss before training**. This is the starting score for our comparison. Use the same validation blocks, tokenizer, sequence length, and loss calculation when you measure the trained model later. Keep the reserved test set untouched until Day 38.
 
-```mermaid
-flowchart LR
-    A["Same validation blocks"] --> B["Base model: starting loss"]
-    A --> C["Trained model: later loss"]
-    B --> D["Compare"]
-    C --> D
-```
+![Compare base and trained model on the same validation blocks](day4-diagrams/05-validation-comparison.png)
 
 ## 8. Watch the run
 
